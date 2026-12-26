@@ -580,3 +580,19 @@ td.num {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* Shown when the browser cannot create a WebGL context. */
+.no-webgl {
+  display: grid;
+  gap: 6px;
+  margin: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--warn);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.no-webgl span {
+  color: var(--text-2);
+}
