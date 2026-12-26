@@ -1,0 +1,189 @@
+{
+  "generated": "2026-12-20",
+  "rows": [
+    {
+      "what": "Dart on A4: wingspan",
+      "source": "Ng, Kng, Pey & Schlüter, AIAA 2009-3958",
+      "measured": "0.16 m",
+      "model": "0.160 m",
+      "pass": true,
+      "kind": "measurement"
+    },
+    {
+      "what": "Dart on A4: wing area",
+      "source": "Ng, Kng, Pey & Schlüter, AIAA 2009-3958",
+      "measured": "0.023 m²",
+      "model": "0.0224 m²",
+      "pass": true,
+      "kind": "measurement"
+    },
+    {
+      "what": "Dart on A4: aspect ratio",
+      "source": "Ng, Kng, Pey & Schlüter, AIAA 2009-3958",
+      "measured": "1.1",
+      "model": "1.14",
+      "pass": true,
+      "kind": "measurement"
+    },
+    {
+      "what": "Dart on A4: leading-edge sweep",
+      "source": "Ng, Kng, Pey & Schlüter, AIAA 2009-3958",
+      "measured": "67°",
+      "model": "67.5°",
+      "pass": true,
+      "kind": "measurement"
+    },
+    {
+      "what": "Dart on A4: mass",
+      "source": "Ng, Kng, Pey & Schlüter, AIAA 2009-3958",
+      "measured": "about 5 g",
+      "model": "4.99 g",
+      "pass": true,
+      "kind": "measurement"
+    },
+    {
+      "what": "Dart: angle of attack at the flight-test lift coefficient (CL 0.17)",
+      "source": "Ng, Kng, Pey & Schlüter, AIAA 2009-3958",
+      "measured": "about 5°",
+      "model": "5.2°",
+      "pass": true,
+      "kind": "measurement"
+    },
+    {
+      "what": "Dart: lift-to-drag ratio at CL 0.17, 4.9 m/s",
+      "source": "Ng, Kng, Pey & Schlüter, AIAA 2009-3958, 50 flights",
+      "measured": "5.05 ± 1.0",
+      "model": "5.62",
+      "pass": true,
+      "kind": "measurement"
+    },
+    {
+      "what": "Dart: stall angle (water tunnel, Re 91,000)",
+      "source": "Ng, Kng, Pey & Schlüter, AIAA 2009-3958",
+      "measured": "about 30°",
+      "model": "30.0°",
+      "pass": null,
+      "kind": "calibration"
+    },
+    {
+      "what": "Paper plate glider: centre of mass beyond which it dives (chords ahead of centre)",
+      "source": "Li, Goodwill, Wang & Ristroph, J. Fluid Mech. 937 A6 (2022)",
+      "measured": "0.30",
+      "model": "0.28",
+      "pass": true,
+      "kind": "measurement"
+    },
+    {
+      "what": "Paper plate glider: range of centre of mass that glides steadily",
+      "source": "Li, Goodwill, Wang & Ristroph, J. Fluid Mech. 937 A6 (2022)",
+      "measured": "0.22 to 0.29",
+      "model": "0.23 to 0.27",
+      "pass": true,
+      "kind": "measurement"
+    },
+    {
+      "what": "Paper plate glider: best glide ratio (Re about 5,000)",
+      "source": "Li, Goodwill, Wang & Ristroph, J. Fluid Mech. 937 A6 (2022)",
+      "measured": "3 to 4",
+      "model": "5.6",
+      "pass": false,
+      "kind": "measurement"
+    },
+    {
+      "what": "Paper plate glider, centre of mass 0.14 and 0.08: motion",
+      "source": "Li, Goodwill, Wang & Ristroph, J. Fluid Mech. 937 A6 (2022)",
+      "measured": "bounding, tumbling",
+      "model": "parachute at 27°",
+      "pass": false,
+      "kind": "measurement"
+    },
+    {
+      "what": "Flat plate, aspect ratio 2: span efficiency e at Re 140,000",
+      "source": "Pelletier & Mueller (2000), as quoted by Ananda et al.",
+      "measured": "0.39",
+      "model": "0.43",
+      "pass": false,
+      "kind": "measurement"
+    },
+    {
+      "what": "Flat plate, aspect ratio 3: span efficiency e at Re 140,000",
+      "source": "Pelletier & Mueller (2000), as quoted by Ananda et al.",
+      "measured": "0.34",
+      "model": "0.36",
+      "pass": true,
+      "kind": "measurement"
+    },
+    {
+      "what": "Flat plate, aspect ratio 6: span efficiency e at Re 140,000",
+      "source": "Pelletier & Mueller (2000), as quoted by Ananda et al.",
+      "measured": "0.22",
+      "model": "0.23",
+      "pass": true,
+      "kind": "measurement"
+    },
+    {
+      "what": "Flat plates, aspect ratio 2 to 5: aerodynamic centre at low angles (fraction of chord)",
+      "source": "Ananda, Sukumar & Selig, Aerosp. Sci. Technol. 42 (2015)",
+      "measured": "0.20 to 0.27",
+      "model": "0.24 to 0.25",
+      "pass": true,
+      "kind": "measurement"
+    },
+    {
+      "what": "Flat plate, aspect ratio 3, Re 60,000: stall angle",
+      "source": "Ananda, Sukumar & Selig, Aerosp. Sci. Technol. 42 (2015)",
+      "measured": "about 10°",
+      "model": "10.0°",
+      "pass": null,
+      "kind": "calibration"
+    },
+    {
+      "what": "Flat plates, aspect ratio 2 to 5: maximum lift coefficient",
+      "source": "Ananda, Sukumar & Selig, Aerosp. Sci. Technol. 42 (2015)",
+      "measured": "0.55 to 0.70",
+      "model": "0.54 to 0.59",
+      "pass": true,
+      "kind": "measurement"
+    },
+    {
+      "what": "Flat plate, aspect ratio 3: minimum drag, Re 60,000 to 160,000",
+      "source": "Ananda, Sukumar & Selig, Aerosp. Sci. Technol. 42 (2015)",
+      "measured": "0.01 to 0.02 (4.3 % thick plates)",
+      "model": "0.0066 to 0.0108",
+      "pass": false,
+      "kind": "measurement"
+    },
+    {
+      "what": "Elliptic wing, aspect ratio 8: lift slope (per radian)",
+      "source": "Exact or classical theory: Prandtl lifting line, 2π/(1 + 2/A)",
+      "measured": "5.027",
+      "model": "4.835",
+      "pass": true,
+      "kind": "theory"
+    },
+    {
+      "what": "Slender delta, aspect ratio 0.25: lift slope (per radian)",
+      "source": "Exact or classical theory: R. T. Jones slender-wing theory, πA/2",
+      "measured": "0.393",
+      "model": "0.377",
+      "pass": true,
+      "kind": "theory"
+    },
+    {
+      "what": "Delta wing, aspect ratio 0.5: vortex-lift constant Kv",
+      "source": "Exact or classical theory: Polhamus (1966), Kv → π for slender wings",
+      "measured": "≈ 3.14 to 3.2",
+      "model": "3.03",
+      "pass": true,
+      "kind": "theory"
+    },
+    {
+      "what": "Circular disc moving face-on: added mass (ρ a³)",
+      "source": "Exact or classical theory: Lamb, Hydrodynamics §108, 8/3",
+      "measured": "2.667",
+      "model": "2.679",
+      "pass": true,
+      "kind": "theory"
+    }
+  ]
+}

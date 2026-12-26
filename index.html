@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Design a paper plane from real folds, test-fly it with vortex-lattice aerodynamics checked against measured paper planes, and print its fold guide at actual size."
+    />
+    <meta name="theme-color" content="#1f5fb8" />
+    <!-- Nothing this page loads comes from anywhere but its own origin. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Foldwing · paper plane lab</title>
+    <meta
+      name="claude:search"
+      content="A paper plane lab: pick a dart, Nakamura lock or arrow on A4, Letter or A5, change its folds, and watch it fly in 3-D with real low-speed aerodynamics. It explains whether the plane glides, stalls or dives, plots lift and drag, and draws an actual-size fold guide with numbered creases. Like a flight simulator and an origami diagram in one."
+    />
+    <meta
+      name="claude:search"
+      content="A paper airplane designer and flight simulator: choose a classic dart, Nakamura lock or arrow, change the paper, fuselage depth, dihedral, winglets, elevators and nose weight, and throw it. The flight uses a vortex-lattice method with leading-edge and side-edge vortex lift, laminar skin friction, a post-stall flat-plate model and added mass in a six-degree-of-freedom simulation, checked against measured paper planes and low-Reynolds-number wind-tunnel data. Prints an actual-size fold guide with numbered valley and mountain folds."
+    />
+  </head>
+  <body>
+    <a class="skip" href="#controls">Skip to the controls</a>
+    <header class="top">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M6 22 L34 9 L20 33 L17.5 24.5 Z" fill="currentColor" />
+          <path d="M17.5 24.5 L34 9 L14 21.5 Z" fill="currentColor" opacity="0.55" />
+        </svg>
+        <div>
+          <h1>Foldwing</h1>
+          <p class="tag">Fold it, fly it, print it: a paper plane lab with real airflow physics</p>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Views">
+        <button role="tab" id="tab-fly" aria-controls="view-fly" aria-selected="true">Fly</button>
+        <button role="tab" id="tab-air" aria-controls="view-air" aria-selected="false">Airflow</button>
+        <button role="tab" id="tab-fold" aria-controls="view-fold" aria-selected="false">Fold</button>
+        <button role="tab" id="tab-sci" aria-controls="view-sci" aria-selected="false">Science</button>
+      </nav>
+    </header>
+    <main class="layout">
+      <aside id="controls" class="controls" aria-label="Design and launch"></aside>
+      <section class="views">
+        <div id="view-fly" class="view" role="tabpanel" aria-labelledby="tab-fly">
+          <div class="stage">
+            <canvas id="scene" aria-label="3-D view of the plane and its flight path"></canvas>
+            <div class="hud" id="hud" aria-live="polite"></div>
+            <div class="busy" id="busy" hidden>Computing the airflow…</div>
+            <div class="stage-bar">
+              <button id="throw" class="primary">Throw again</button>
+              <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Replay position" />
+              <div class="seg" role="group" aria-label="Camera">
+                <button data-cam="chase" aria-pressed="true">Chase</button>
+                <button data-cam="side" aria-pressed="false">Side</button>
+                <button data-cam="plane" aria-pressed="false">Plane</button>
+              </div>
+            </div>
+          </div>
+          <div id="verdict" class="verdict"></div>
+          <div id="stats" class="stats"></div>
+          <div class="card">
+            <h2>Flight path, side view</h2>
+            <canvas
+              id="path-chart"
+              class="chart"
+              aria-label="Height against distance for this throw and the previous one"
+            ></canvas>
+          </div>
+        </div>
+        <div id="view-air" class="view" role="tabpanel" aria-labelledby="tab-air" hidden>
+          <div class="grid2">
+            <div class="card">
+              <h2>Balance, seen from above</h2>
+              <div id="balance" class="balance"></div>
+            </div>
+            <div class="card">
+              <h2>Flight modes</h2>
+              <div id="modes"></div>
+            </div>
+            <div class="card">
+              <h2>Lift and drag</h2>
+              <canvas
+                id="cl-chart"
+                class="chart"
+                aria-label="Lift and drag coefficients against angle of attack"
+              ></canvas>
+            </div>
+            <div class="card">
+              <h2>Glide ratio</h2>
+              <canvas id="ld-chart" class="chart" aria-label="Lift-to-drag ratio against angle of attack"></canvas>
+            </div>
+            <div class="card">
+              <h2>Pitching moment about the balance point</h2>
+              <canvas
+                id="cm-chart"
+                class="chart"
+                aria-label="Pitching moment coefficient against angle of attack"
+              ></canvas>
+              <p class="note">
+                Where the curve crosses zero going down, the plane balances and returns there when bumped.
+              </p>
+            </div>
+            <div class="card">
+              <h2>Numbers</h2>
+              <dl id="numbers" class="numbers"></dl>
+            </div>
+          </div>
+        </div>
+        <div id="view-fold" class="view" role="tabpanel" aria-labelledby="tab-fold" hidden>
+          <div class="fold-bar">
+            <button id="print" class="primary">Print the fold guide</button>
+            <button id="download-svg">Download the sheet (SVG, actual size)</button>
+            <p class="note">
+              Print at 100 % (no "fit to page"); check the 50 mm bar along the left edge. Fold with the printed lines
+              facing you.
+            </p>
+            <p class="note" id="save-note" aria-live="polite" hidden></p>
+          </div>
+          <div id="guide" class="guide"></div>
+        </div>
+        <div id="view-sci" class="view" role="tabpanel" aria-labelledby="tab-sci" hidden>
+          <div id="science" class="science"></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
